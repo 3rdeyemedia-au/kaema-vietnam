@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { initSite } from "./site.js";
 import { LITE } from "./base.js";
-import { Header, Footer, MailForm } from "./parts.jsx";
-import { EMAIL, PHONE, PHONE_HREF, ADDRESS, STRIP, STEPS, PARTNERS, VALUES, MARKET } from "./content.js";
+import { Header, Footer, MailForm, Phone } from "./parts.jsx";
+import { ABOUT, VISION, MISSION, CONNECT, IMPORT, EXPORT, SOURCING, EMAIL, SITE, STRIP, STEPS, CONNECTS, VALUES, MARKET, MARKET_NOTE } from "./content.js";
 
-const PIECES = ["k", "a1", "e", "m", "a2", "dot", "bar", "australia"];
+const PIECES = ["p", "o1", "n", "t", "o2", "s"];
 const portrait = innerWidth / innerHeight < 1.4;
 const COLS = portrait ? 5 : 11, ROWS = portrait ? 9 : 6;
 
@@ -18,7 +18,7 @@ function Box() {
 
 function Story() {
   return (
-    <section id="story" aria-label="Kaema Australia">
+    <section id="story" aria-label="Pontos">
       <span id="top" />
       <div className="stage">
         <div className="cam film-cam" aria-hidden="true">
@@ -32,7 +32,7 @@ function Story() {
           {Array.from({ length: COLS * ROWS }, (_, i) => <i key={i} />)}
         </div>
 
-        <div className="cam logo-cam" role="img" aria-label="Kaema Australia">
+        <div className="cam logo-cam" role="img" aria-label="Pontos">
           <div className="hang">
             <svg className="cable" viewBox="0 0 60 1200" aria-hidden="true">
               <path d="M30 0V1128" stroke="#98a1ba" strokeWidth="2.4" />
@@ -49,10 +49,10 @@ function Story() {
         </div>
 
         <div className="hero-copy">
-          <h1>Your partners into the Australian market.</h1>
+          <h1><span>Quality products.</span> <span>Reliable supply.</span> <span>Global partnerships.</span></h1>
           <div className="hero-copy__side">
-            <p>We help international food, drink and lifestyle brands land in Australia, and stay on the shelf.</p>
-            <a className="btn btn--orange" href="#contact">Start your launch</a>
+            <p>{ABOUT.intro}</p>
+            <a className="btn btn--orange" href="#contact">Let's connect</a>
           </div>
         </div>
         <p className="cue" aria-hidden="true">Scroll to lower the load</p>
@@ -60,36 +60,26 @@ function Story() {
         <div className="band">
           <div className="band__track">
             <div className="panel panel--lead">
-              <h2>We clear it, ship it, shelve it and sell it.</h2>
-              <p>Kaema is the Sydney team behind international brands in Australia. One point of contact, from your warehouse to the checkout.</p>
+              <h2>Connecting Vietnam with the world.</h2>
+              <p>{ABOUT.focus}</p>
             </div>
             <div className="panel panel--cards">
-              <h2>One partner. Every step.</h2>
+              <h2>What we do</h2>
               <div className="cards">
-                <article className="card card--light">
-                  <h3>Before it ships</h3>
-                  <p>Labels, permits and food standards checked up front, so nothing gets stuck at the border.</p>
-                </article>
-                <article className="card card--line">
-                  <h3>On the water</h3>
-                  <p>Freight, customs clearance and warehousing.</p>
-                </article>
-                <article className="card card--orange">
-                  <h3>On the shelf</h3>
-                  <p>Retailers, grocers and hospitality buyers we already work with.</p>
-                </article>
+                <article className="card card--light"><h3>Import</h3><p>{IMPORT}</p></article>
+                <article className="card card--line"><h3>Export</h3><p>{EXPORT}</p></article>
+                <article className="card card--orange"><h3>Global sourcing</h3><p>{SOURCING}</p></article>
               </div>
             </div>
-            <div className="panel panel--counts">
-              <h2>Built by people who have done this before.</h2>
-              <dl>
-                <div><dt>partner brands</dt><dd data-band-count="10">10</dd></div>
-                <div><dt>years of combined experience</dt><dd><span data-band-count="20">20</span>+</dd></div>
-                <div><dt>founded in Sydney</dt><dd data-band-count="2022" data-from="1990">2022</dd></div>
-              </dl>
+            <div className="panel panel--name">
+              <p className="greek" lang="el">Πόντος</p>
+              <div>
+                <h2>Named after the sea.</h2>
+                <p>Pontos is the ancient Greek word for the sea, the route that has connected traders and markets for thousands of years.</p>
+              </div>
             </div>
             <div className="panel panel--ask">
-              <h2>Got a brand to land?</h2>
+              <h2>Trading with Vietnam?</h2>
               <a className="btn btn--orange" href="#contact">Talk to our team</a>
             </div>
           </div>
@@ -102,12 +92,12 @@ function Story() {
           </div>
         </div>
 
-        <p className="word word--l">Packed at origin.</p>
-        <p className="word word--r">Opened in Australia.</p>
+        <p className="word word--l">Sourced worldwide.</p>
+        <p className="word word--r">Supplied in Vietnam.</p>
 
         <div className="port-copy">
-          <h2>Landed in Australia.</h2>
-          <p>Past the border, off the wharf and on its way to the shops your customers already use.</p>
+          <h2>Making the complex simple.</h2>
+          <p>International trade comes with challenges. Our focus is on making it more accessible, efficient and reliable for our business partners.</p>
           <a className="btn btn--orange" href="#services">See how we do it</a>
         </div>
       </div>
@@ -120,8 +110,8 @@ function Services() {
   return (
     <section id="services" className="services" aria-labelledby="services-title">
       <div className="services__head">
-        <h2 id="services-title" data-reveal>Five loads. One team carries them all.</h2>
-        <p data-reveal="0.1">You hand over the product. We hand back an Australian launch. Open a container to see what is inside.</p>
+        <h2 id="services-title" data-reveal>Five parts of every trade. One team to coordinate them.</h2>
+        <p data-reveal="0.1">We simplify international trade by coordinating everything between the manufacturer and the distributor. Open a container to see what is inside.</p>
       </div>
       <ol className="stack">
         {STEPS.map((s, i) => (
@@ -139,25 +129,25 @@ function Services() {
           </li>
         ))}
       </ol>
-      <a className="link link--after" href="/our-success-model/">See our full success model</a>
+      <a className="link link--after" href="/what-we-do/">See everything we do</a>
     </section>
   );
 }
 
 function Shelf() {
   return (
-    <section id="partners" className="shelf" aria-labelledby="partners-title">
+    <section id="mission" className="shelf" aria-labelledby="mission-title">
       <div className="shelf__bg" aria-hidden="true">
         <img className="shelf__dark" src="/img/aisle.webp" alt="" loading="lazy" />
         <img className="shelf__lit" src="/img/aisle.webp" alt="" loading="lazy" />
       </div>
       <div className="shelf__open">
-        <h2 id="partners-title">Already on the shelf.</h2>
-        <p>Ten partner brands, from Ceylon tea to sturgeon caviar, reach Australian customers through Kaema.</p>
-        <a className="btn btn--white" href="/brand-partners/">Meet our brand partners</a>
+        <h2 id="mission-title">From source to shelf.</h2>
+        <p>Our mission is {MISSION[0].toLowerCase() + MISSION.slice(1)}</p>
+        <a className="btn btn--white" href="/about/">Read about Pontos</a>
       </div>
       <ul className="names">
-        {PARTNERS.map((p) => (
+        {CONNECTS.map((p) => (
           <li key={p.name} data-reveal><span>{p.name}</span><small>{p.line}</small></li>
         ))}
       </ul>
@@ -171,13 +161,13 @@ function Market() {
       <div className="market__view">
         <img className="market__bg" src="/img/port-above.webp" alt="" loading="lazy" />
         <div className="market__copy">
-          <h2 id="market-title">A market worth the trip.</h2>
+          <h2 id="market-title">Vietnam in numbers.</h2>
           <dl>
             {MARKET.map((m) => (
               <div key={m.label}><dt>{m.label}</dt><dd>{m.pre}<span data-count={m.n}>{m.n}</span>{m.post}</dd></div>
             ))}
           </dl>
-          <p className="footnote">Approximate figures, Australian Bureau of Statistics, 2024.</p>
+          <p className="footnote">{MARKET_NOTE}</p>
         </div>
         <img className="plane plane--shadow" src="/img/plane.webp" alt="" aria-hidden="true" loading="lazy" />
         <img className="plane" src="/img/plane.webp" alt="" aria-hidden="true" loading="lazy" />
@@ -191,13 +181,13 @@ function Values() {
     <section className="values" aria-labelledby="values-title">
       <figure data-reveal><img src="/img/origin.webp" alt="Timber export crates beside misty tea hills at sunrise" loading="lazy" /></figure>
       <div className="values__text">
-        <h2 id="values-title" data-reveal>Good trade is good at both ends.</h2>
+        <h2 id="values-title" data-reveal>What we stand by.</h2>
         <dl>
           {VALUES.map((v) => (
             <div key={v.title} data-reveal><dt>{v.title}</dt><dd>{v.body}</dd></div>
           ))}
         </dl>
-        <a className="link link--after" href="/about/">More about Kaema</a>
+        <a className="link link--after" href="/about/">More about Pontos</a>
       </div>
     </section>
   );
@@ -205,51 +195,51 @@ function Values() {
 
 function Audience() {
   return (
-    <section className="audience" aria-label="Who we work with">
+    <section className="audience" aria-label="Our vision">
       <div className="audience__brands">
-        <h2 data-reveal>You have a proven product. We have the team on the ground.</h2>
-        <p data-reveal="0.08">For export managers and brand owners who want one accountable partner in Australia, not six vendors.</p>
-        <a className="btn btn--white" href="#contact" data-reveal="0.14">Plan my launch</a>
+        <p className="audience__label" data-reveal>Our vision</p>
+        <h2 data-reveal>{VISION}</h2>
+        <p data-reveal="0.08">{ABOUT.network}</p>
+        <a className="btn btn--white" href="#contact" data-reveal="0.14">Start a partnership</a>
       </div>
       <div className="audience__shops">
-        <h3 data-reveal>Run a shop, cafe or restaurant?</h3>
-        <p data-reveal="0.08">Order from our partner range with local supply and local support.</p>
-        <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Stocking enquiry")}`} data-reveal="0.14">Stock our brands</a>
+        <h3 data-reveal>Looking for a product?</h3>
+        <p data-reveal="0.08">Tell us what you need, how much and where. We will look for the right manufacturer, in Vietnam or overseas.</p>
+        <a className="link" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Sourcing request")}`} data-reveal="0.14">Send a sourcing request</a>
       </div>
     </section>
   );
 }
 
-const ENQUIRY_FIELDS = [["name", "Name"], ["company", "Company"], ["country", "Country"], ["category", "Category"], ["email", "Email"]];
+const ENQUIRY_FIELDS = [["name", "Name"], ["company", "Company"], ["country", "Country"], ["role", "Business type"], ["email", "Email"]];
 
 function Enquiry() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact__copy">
-        <h2 id="contact-title" data-reveal>Ready to land in Australia?</h2>
-        <p data-reveal="0.08">Tell us about your brand and we will come back with an honest view of your path to market.</p>
+        <h2 id="contact-title" data-reveal>Let's connect.</h2>
+        <p data-reveal="0.08">{CONNECT}</p>
         <ul data-reveal="0.14">
           <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-          <li><span>Phone</span><a href={PHONE_HREF}>{PHONE}</a></li>
-          <li><span>Office</span>{ADDRESS.join(", ")}</li>
+          <li><span>Phone, Zalo, WhatsApp</span><Phone /></li>
+          <li><span>Website</span><a href="/">{SITE}</a></li>
         </ul>
       </div>
-      <MailForm fields={ENQUIRY_FIELDS} subject={(f) => `Market entry enquiry: ${f.get("company") || f.get("name")}`}>
+      <MailForm fields={ENQUIRY_FIELDS} subject={(f) => `Website enquiry: ${f.get("company") || f.get("name")}`}>
           <div className="form__row">
             <label>Your name<input name="name" required autoComplete="name" /></label>
             <label>Company<input name="company" required autoComplete="organization" /></label>
           </div>
           <div className="form__row">
-            <label>Country<input name="country" required autoComplete="country-name" placeholder="Where your brand is based" /></label>
-            <label>Category
-              <select name="category" defaultValue="Food and drink">
-                <option>Food and drink</option><option>Tea and coffee</option><option>Seafood and meat</option>
-                <option>Health and personal care</option><option>Home and lifestyle</option><option>Something else</option>
+            <label>Country<input name="country" required autoComplete="country-name" placeholder="Where you are based" /></label>
+            <label>I am a
+              <select name="role" defaultValue="Distributor">
+                <option>Distributor</option><option>Manufacturer</option><option>Supplier</option><option>Retailer</option><option>Something else</option>
               </select>
             </label>
           </div>
           <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-          <label>About your brand<textarea name="message" rows="4" placeholder="What you make, where you sell today, and your timing for Australia." /></label>
+          <label>How can we help?<textarea name="message" rows="4" placeholder="The products you make or need, your markets, and your timing." /></label>
           <button className="btn btn--orange" type="submit">Send enquiry</button>
       </MailForm>
     </section>

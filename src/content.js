@@ -1,72 +1,79 @@
-// All words and contact details on the page live here.
-export const EMAIL = "sales@kaema.com.au";
-export const PHONE = "02 7806 7529";
-export const PHONE_HREF = "tel:+61278067529";
-export const ADDRESS = ["Office 7 / 7 Carrington Road", "Castle Hill NSW 2154"];
-export const MAP_HREF = "https://www.google.com/maps/search/?api=1&query=7+Carrington+Road+Castle+Hill+NSW+2154";
+// All words and contact details shared between pages live here.
+export const COMPANY = "Pontos Company Limited";
+export const EMAIL = "sales@pontos.vn";
+export const PHONE = "+84 XXX XXX XXX"; // placeholder: put the real number here...
+export const PHONE_HREF = ""; // ...and here, as "tel:+84...", to make it a link everywhere
+export const SITE = "www.pontos.vn";
 
-// the menu, in order. The addresses match the old site so existing links keep working.
+// the menu, in order
 export const PAGES = [
   { id: "home", name: "Home", href: "/" },
   { id: "about", name: "About us", href: "/about/" },
-  { id: "model", name: "Our Success Model", href: "/our-success-model/" },
-  { id: "partners", name: "Brand Partners", href: "/brand-partners/" },
-  { id: "contact", name: "Contact us", href: "/contact-us/" },
+  { id: "what", name: "What we do", href: "/what-we-do/" },
+  { id: "contact", name: "Let's connect", href: "/contact-us/" },
 ];
 
-export const STRIP = ["Compliance", "Logistics", "Distribution", "Marketing"];
+export const ABOUT = {
+  intro: "Pontos is a Vietnam-based import and export company connecting manufacturers, suppliers and distributors across international markets.",
+  focus: "Our focus is on sourcing quality international products for the Vietnamese market while connecting overseas distributors with manufacturers and products made in Vietnam.",
+  network: "Through our international supply network, we aim to provide competitive sourcing solutions, reliable supply and long-term commercial partnerships.",
+};
+export const VISION = "To be the most trusted supply partner connecting Vietnam with the world.";
+export const MISSION = "To provide distributors with consistent, quality products at competitive prices, with end-to-end support from sourcing through to delivery.";
+export const CONNECT = "Whether you are an international manufacturer looking to enter new markets or a distributor seeking quality products and reliable supply opportunities, we welcome the opportunity to work together.";
 
-// the services, stacked like containers on a wharf
+export const IMPORT = "Sourcing quality international products for distribution across Vietnam.";
+export const EXPORT = "Connecting overseas distributors with Vietnamese manufacturers and locally produced goods.";
+export const SOURCING = "Identifying international sourcing opportunities and tailored supply solutions based on market demand and distributor requirements.";
+
+export const STRIP = ["Import", "Export", "Global sourcing", "Reliable supply"];
+
+// "Making the complex simple": the five things Pontos coordinates, stacked like containers on a wharf
 export const STEPS = [
   {
-    name: "Strategy", tone: "blue",
-    line: "Know the market before you spend a dollar in it.",
-    items: ["Market entry strategy: pricing, positioning, channels", "Market research and consumer insights", "Competitive analysis of who is already on the shelf"],
+    name: "Suppliers", title: "Supplier relationships", tone: "blue",
+    line: "One point of contact between you and the maker.",
+    items: ["International manufacturers entering Vietnam", "Vietnamese manufacturers selling overseas", "Long-term commercial partnerships"],
   },
   {
-    name: "Compliance", tone: "navy",
-    line: "Australian rules, cleared in advance.",
-    items: ["Food standards, labelling and import permits", "Biosecurity and customs paperwork", "Trademark and brand IP protection in Australia"],
+    name: "Quality", title: "Quality assurance", tone: "navy",
+    line: "The same standard, order after order.",
+    items: ["Manufacturers committed to consistent product quality", "Suppliers who work with integrity and transparency", "Product requirements agreed before an order is placed"],
   },
   {
-    name: "Logistics", tone: "orange",
-    line: "From your dock to ours without surprises.",
-    items: ["Freight forwarding by sea and air", "Customs clearance", "Warehousing and local fulfilment"],
+    name: "Compliance", title: "Regulatory compliance", tone: "orange",
+    line: "The rules at both ends, worked through early.",
+    items: ["Import and export requirements", "Product documents and labelling", "Customs paperwork"],
   },
   {
-    name: "Distribution", tone: "blue",
-    line: "Shelf space, not just storage.",
-    items: ["Retail, grocery and independent stores", "Cafes, restaurants and foodservice", "Online and marketplace channels"],
+    name: "Logistics", title: "Logistics", tone: "blue",
+    line: "Goods moving, and everyone kept informed.",
+    items: ["Freight in and out of Vietnam", "Shipments planned around distributor demand", "Coordination between supplier, carrier and buyer"],
   },
   {
-    name: "Growth", tone: "navy",
-    line: "Launch loud, then keep selling.",
-    items: ["Marketing and branding that fits Australian culture", "Influencer and industry partnerships", "Sustainability and CSR guidance buyers trust"],
+    name: "Delivery", title: "Delivery", tone: "navy",
+    line: "Support that lasts until the goods arrive.",
+    items: ["Delivery to distributors across Vietnam", "Delivery to overseas distributors", "Reliable supply on repeat orders"],
   },
 ];
 
-export const PARTNERS = [
-  { name: "Basilur Tea", line: "Everyday blends made for sharing." },
-  { name: "Tipson Tea", line: "Functional teas for health-minded drinkers." },
-  { name: "Kingsleaf Tea", line: "Ceylon tea with a royal tradition." },
-  { name: "Colombo Coffee Company", line: "Coffee, machines and barista training." },
-  { name: "The House Of Caviar", line: "Premium sturgeon caviar." },
-  { name: "Lanka Seafood", line: "Sri Lankan fish, prawns, crab and squid since 2009." },
-  { name: "Duke Duck", line: "Duck products backed by 33 years of farming." },
-  { name: "Miditer", line: "All natural, all organic pantry staples." },
-  { name: "Olive Oil Skincare", line: "Natural care built on extra virgin olive oil." },
-  { name: "LittleDayz Boutique", line: "Eco-friendly picnic, beach and camping gear." },
+export const CONNECTS = [
+  { name: "International manufacturers", line: "Looking to enter the Vietnamese market." },
+  { name: "Vietnamese manufacturers", line: "Ready to reach distributors overseas." },
+  { name: "Distributors in Vietnam", line: "Seeking quality international products." },
+  { name: "Overseas distributors", line: "Looking for products made in Vietnam." },
 ];
 
 export const VALUES = [
-  { title: "Ethical business", body: "Fair terms, honest pricing and contracts you can read in one sitting." },
-  { title: "Social responsibility", body: "We back brands that treat their growers, makers and communities well." },
-  { title: "Sustainable sourcing", body: "Supply chains that hold up to the questions Australian buyers ask." },
+  { title: "Reliable supply", body: "A commitment to dependable supply chains and long-term commercial partnerships." },
+  { title: "Quality assurance", body: "Working with manufacturers and suppliers committed to consistent product quality." },
+  { title: "Ethical sourcing", body: "Conducting business with integrity, transparency and accountability." },
 ];
 
-// approximate, ABS 2024: confirm before launch
 export const MARKET = [
-  { label: "People", pre: "", n: 27.2, post: "M" },
-  { label: "Retail sales a year", pre: "A$", n: 430, post: "B" },
-  { label: "Food retail a year", pre: "A$", n: 190, post: "B" },
+  { label: "Population", pre: "", n: "102.3", post: "M" },
+  { label: "Total retail sales", pre: "$", n: "270", post: "B" },
+  { label: "Total import-export trade", pre: "$", n: "930", post: "B" },
+  { label: "Food retail sales", pre: "$", n: "71.5", post: "B" },
 ];
+export const MARKET_NOTE = "2025 market data, in US dollars. National Statistics Office of Vietnam and relevant industry sources.";

@@ -56,7 +56,7 @@ function videoFilm(video, onProgress) {
       api.ready = true;
     } catch (e) {
       api.failed = true;
-      console.warn("Kaema film:", e.message);
+      console.warn("Pontos film:", e.message);
     }
     onProgress?.(1);
   };

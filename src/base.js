@@ -16,9 +16,9 @@ export function startScroll() {
   gsap.ticker.lagSmoothing(0);
   // the phone menu holds the page still while it is open
   const onMenu = (e) => (e.detail ? lenis.stop() : lenis.start());
-  addEventListener("kaema-menu", onMenu);
+  addEventListener("pontos-menu", onMenu);
   if (import.meta.env.DEV) { window.__lenis = lenis; window.__ST = ScrollTrigger; }
-  return { lenis, stop() { removeEventListener("kaema-menu", onMenu); gsap.ticker.remove(raf); lenis.destroy(); } };
+  return { lenis, stop() { removeEventListener("pontos-menu", onMenu); gsap.ticker.remove(raf); lenis.destroy(); } };
 }
 
 // call inside a gsap.context

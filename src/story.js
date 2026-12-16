@@ -25,8 +25,8 @@ function frameAt(u) {
 const CONTAINER = { x: 803, y: 521 };
 const PORT = { x: 0.5023 * 1920, y: 0.511 * 1080, w: 0.436 * 1920, h: 0.608 * 1080 };
 
-// where each logo piece goes when the logo separates (film pixels). The "e" never moves.
-const PIECES = { k: [-250, -70], a1: [-130, -150], m: [130, -150], a2: [250, -70], dot: [330, -10], bar: [-230, 110], australia: [260, 110] };
+// where each logo piece goes when the logo separates (film pixels). The "T" never moves.
+const PIECES = { p: [-300, -60], o1: [-190, -150], n: [-120, 120], o2: [140, -140], s: [260, -50] };
 
 export function initStory({ lenis, lite, reduced }) {
   const $ = (s) => document.querySelector(s);
@@ -35,7 +35,6 @@ export function initStory({ lenis, lite, reduced }) {
   const band = $(".band"), track = $(".band__track"), strip = $(".strip__row");
   const heroCopy = $(".hero-copy"), wordL = $(".word--l"), wordR = $(".word--r"), portCopy = $(".port-copy"), cue = $(".cue");
   const pieces = Object.entries(PIECES).map(([n, v]) => [$(`[data-piece="${n}"]`), v]);
-  const counts = [...document.querySelectorAll("[data-band-count]")];
   const film = createFilm({ video: $("#film"), canvas: $("#film-frames"), lite, onProgress: (p) => { real = p; } });
   let real = 0, W = 1, H = 1, portrait = false, cams = [], trackRun = 0, groundAt = 0.56, opened = false, lastU = -1;
 
@@ -94,7 +93,7 @@ export function initStory({ lenis, lite, reduced }) {
 
     stage.style.setProperty("--dark", span(u, 716, 742).toFixed(3));
 
-    // logo pieces lift away, the "e" stays with the container
+    // logo pieces lift away, the "T" stays with the container
     const t = film.failed ? 0 : span(u, 4, 48), e = smooth(t);
     for (const [el, [dx, dy]] of pieces) {
       el.style.transform = `translate3d(${dx * e}px, ${dy * e}px, 0)`;
@@ -118,11 +117,6 @@ export function initStory({ lenis, lite, reduced }) {
     const run = span(u, 212, 442);
     track.style.transform = `translate3d(${(-trackRun * run).toFixed(1)}px, 0, 0)`;
     strip.style.transform = `translate3d(${(-W * 0.35 * run - W * 0.1 * (1 - up)).toFixed(1)}px, 0, 0)`;
-    const n = smooth(span(u, 312, 385));
-    for (const el of counts) {
-      const v = String(Math.round(mix(+el.dataset.from || 0, +el.dataset.bandCount, n)));
-      if (el.textContent !== v) el.textContent = v;
-    }
 
     // either side of the doors
     const out = film.failed ? 1 : span(u, 735, 775), l = smooth(span(u, 592, 628)), r = smooth(span(u, 668, 706)), far = portrait ? 0 : W * 0.2;
@@ -168,7 +162,7 @@ export function initStory({ lenis, lite, reduced }) {
     }
     lenis.stop();
     let seen = false; // coming back from another page: keep the loader short
-    try { seen = !!sessionStorage.getItem("kaema-seen"); sessionStorage.setItem("kaema-seen", "1"); } catch { /* private mode */ }
+    try { seen = !!sessionStorage.getItem("pontos-seen"); sessionStorage.setItem("pontos-seen", "1"); } catch { /* private mode */ }
     const t0 = performance.now(), MIN = seen ? 600 : 1700, MAX = 5200; // never hold a slow connection longer than this
     const swing = gsap.fromTo(hang, { rotation: -1.1 }, { rotation: 1.1, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
     gsap.from(hang, { y: -520, duration: 1.1, ease: "power3.out" });

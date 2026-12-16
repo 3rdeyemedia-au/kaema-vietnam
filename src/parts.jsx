@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { EMAIL, PHONE, PHONE_HREF, ADDRESS, MAP_HREF, PAGES } from "./content.js";
+import { COMPANY, EMAIL, PHONE, PHONE_HREF, SITE, PAGES } from "./content.js";
 
 export function Logo({ className = "" }) {
-  return <img className={`logo ${className}`} src="/img/logo.png" alt="Kaema Australia" width="2040" height="674" />;
+  return <img className={`logo ${className}`} src="/img/logo.png" alt="Pontos" width="2194" height="426" />;
 }
+
+// plain text until a real number is set in content.js
+export const Phone = ({ className }) => (PHONE_HREF ? <a className={className} href={PHONE_HREF}>{PHONE}</a> : <span className={className}>{PHONE}</span>);
 
 export function Header({ page }) {
   const [open, setOpen] = useState(false);
@@ -11,7 +14,7 @@ export function Header({ page }) {
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     document.querySelectorAll("main, .footer").forEach((el) => { el.inert = open; });
-    dispatchEvent(new CustomEvent("kaema-menu", { detail: open }));
+    dispatchEvent(new CustomEvent("pontos-menu", { detail: open }));
     if (!open) return;
     const onKey = (e) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
     const wide = matchMedia("(min-width: 1001px)");
@@ -24,7 +27,7 @@ export function Header({ page }) {
   }, [open]);
   return (
     <header className="site-header">
-      <a href={page === "home" ? "#top" : "/"} className="site-header__brand" aria-label={page === "home" ? "Kaema Australia, back to top" : "Kaema Australia, home"}><Logo /></a>
+      <a href={page === "home" ? "#top" : "/"} className="site-header__brand" aria-label={page === "home" ? "Pontos, back to top" : "Pontos, home"}><Logo /></a>
       <button ref={toggle} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
         {open ? "Close" : "Menu"}<span aria-hidden="true"><i /><i /></span>
       </button>
@@ -46,11 +49,11 @@ export function Footer() {
         <nav aria-label="Footer">
           {PAGES.map((p) => <a key={p.id} href={p.href}>{p.name}</a>)}
         </nav>
-        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={PHONE_HREF}>{PHONE}</a></p>
-        <p><a href={MAP_HREF} target="_blank" rel="noreferrer">{ADDRESS[0]}<br />{ADDRESS[1]}</a></p>
+        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href="/">{SITE}</a></p>
+        <p>Phone / Zalo / WhatsApp<br /><Phone /></p>
         <p><a href="/privacy-policy/">Privacy policy</a><a href="/terms-and-conditions/">Terms and conditions</a></p>
       </div>
-      <p className="footer__end">© {new Date().getFullYear()} Kaema Australia</p>
+      <p className="footer__end">© {new Date().getFullYear()} {COMPANY}. All rights reserved.</p>
     </footer>
   );
 }

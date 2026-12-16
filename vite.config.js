@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const folders = ["about", "our-success-model", "brand-partners", "contact-us", "privacy-policy", "terms-and-conditions"];
+const folders = ["about", "what-we-do", "contact-us", "privacy-policy", "terms-and-conditions"];
 
 // base "/": the site must sit at the top of its domain or subdomain
 export default defineConfig({

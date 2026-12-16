@@ -4,9 +4,9 @@ import { createRoot } from "react-dom/client";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { REDUCED, startScroll, reveals } from "./base.js";
-import { Header, Footer, MailForm } from "./parts.jsx";
-import { EMAIL, PHONE, PHONE_HREF, ADDRESS, MAP_HREF } from "./content.js";
-import { ABOUT_VALUES, MODEL, BRANDS, LEGAL_DATE, PRIVACY, TERMS } from "./pages-content.js";
+import { Header, Footer, MailForm, Phone } from "./parts.jsx";
+import { ABOUT, VISION, MISSION, VALUES, CONNECT, COMPANY, EMAIL } from "./content.js";
+import { NAME_STORY, WORK, LEGAL_DATE, PRIVACY, TERMS } from "./pages-content.js";
 import "./style.css";
 import "./pages.css";
 
@@ -19,78 +19,70 @@ function About() {
       <section className="a-hero">
         <img className="a-hero__img" src="/img/about.webp" alt="" fetchPriority="high" data-drift />
         <div className="a-hero__copy">
-          <h1>We make the complex simple.</h1>
-          <p>Kaema Australia is a young and dynamic import and distribution company, dedicated to helping international brands succeed in the Australian market.</p>
+          <h1>Connecting Vietnam with the world.</h1>
+          <p>{ABOUT.intro}</p>
         </div>
       </section>
 
       <section className="a-intro">
-        <p className="a-intro__big" data-reveal>Founded in 2022, with over 20 years of joint experience across the team.</p>
+        <p className="a-intro__big" data-reveal>Quality products. Reliable supply. Global partnerships.</p>
         <div className="a-intro__text">
-          <p data-reveal>We know the Australian consumer, the rules and the market trends, and we offer a range of tailored services to help your brand launch here and grow.</p>
-          <p data-reveal>If you are thinking about launching in Australia, talk to us first. Our team supports you through the whole process, so every decision you make is a better informed one.</p>
+          <p data-reveal>{ABOUT.focus}</p>
+          <p data-reveal>{ABOUT.network}</p>
         </div>
       </section>
 
-      <section className="split" aria-labelledby="split-title">
-        <div className="split__head">
-          <h2 id="split-title" data-reveal>Where Australia shops.</h2>
-          <p data-reveal="0.08">Most sales still happen in a store. That is why we build your place on the shelf first, and sell online beside it.</p>
+      <section className="sea" aria-labelledby="sea-title">
+        <p className="greek" lang="el" data-reveal>Πόντος</p>
+        <div className="sea__text">
+          <h2 id="sea-title" data-reveal>Our name means the sea.</h2>
+          <div>{NAME_STORY.map((t) => <p key={t} data-reveal>{t}</p>)}</div>
         </div>
-        <div className="split__row" data-drop-group aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => <Container key={i} orange={i > 7} data-drop={i * 0.07} />)}
-        </div>
-        <dl className="split__key">
-          <div><dt>Bricks and mortar</dt><dd>80%</dd></div>
-          <div><dt>Online sales</dt><dd>20%</dd></div>
-        </dl>
       </section>
 
       <section className="aims" aria-label="Our vision and mission">
         <div className="aims__vision">
           <h2 data-reveal>Our vision</h2>
-          <p className="aims__lead" data-reveal>To be the preferred partner for brand owners seeking to establish a successful presence in Australia.</p>
-          <p data-reveal>We see a future where international brands enter this market with confidence, knowing our expertise, market insights and distribution are there for them. We want to keep adding to the growth and diversity of what Australians can buy.</p>
+          <p className="aims__lead" data-reveal>{VISION}</p>
         </div>
         <div className="aims__mission">
           <h2 data-reveal>Our mission</h2>
-          <p data-reveal>To provide end-to-end support, from regulatory compliance and logistics to marketing and brand positioning, so our clients can connect with Australian consumers.</p>
-          <p data-reveal>We take pride in quality, sustainability and ethical business, and in partnerships that last.</p>
+          <p className="aims__text" data-reveal>{MISSION}</p>
         </div>
       </section>
 
       <section className="a-values" aria-labelledby="a-values-title">
         <h2 id="a-values-title">What we stand by.</h2>
         <dl>
-          {ABOUT_VALUES.map((v) => <div key={v.title} data-reveal><dt>{v.title}</dt><dd>{v.body}</dd></div>)}
+          {VALUES.map((v) => <div key={v.title} data-reveal><dt>{v.title}</dt><dd>{v.body}</dd></div>)}
         </dl>
       </section>
 
-      <Next title="See how we bring a brand to market." href="/our-success-model/" label="View our success model" />
+      <Next title="See how we make trade simple." href="/what-we-do/" label="View what we do" />
     </>
   );
 }
 
-/* ---------- our success model ---------- */
-function Model() {
+/* ---------- what we do ---------- */
+function What() {
   return (
     <>
       <section className="m-hero">
-        <h1>Our Success Model</h1>
-        <p>Everything it takes to enter the Australian market, in four stages, with one team responsible for all of it.</p>
+        <h1>What we do</h1>
+        <p>We bring quality international products into Vietnam, take Vietnamese products to the world, and coordinate everything in between.</p>
         <div className="m-hero__img"><img src="/img/yard.webp" alt="A crane lowers a blue shipping container onto a white truck at a port in the morning sun" fetchPriority="high" data-drift /></div>
       </section>
 
       <div className="stages">
         <div className="stages__yard" aria-hidden="true">
           <div className="pile">
-            {MODEL.map((g, i) => (
+            {WORK.map((g, i) => (
               <div key={g.id} className="pile__box"><Container orange={i === 2} /><span>{g.name}</span></div>
             ))}
           </div>
         </div>
         <div className="stages__list">
-          {MODEL.map((g) => (
+          {WORK.map((g) => (
             <section key={g.id} className="stagegroup" aria-labelledby={g.id}>
               <h2 id={g.id}>{g.name}</h2>
               <p className="stagegroup__line">{g.line}</p>
@@ -102,56 +94,13 @@ function Model() {
         </div>
       </div>
 
-      <Next title="Is your brand ready for Australia?" href="/contact-us/" label="Talk to our team" />
-    </>
-  );
-}
-
-/* ---------- brand partners ---------- */
-function Brand({ b }) {
-  return (
-    <article id={b.id} className="brand" data-reveal>
-      <div className="brand__plate" style={{ background: b.plate }}>
-        <img src={`/img/partners/${b.id}.webp`} alt={`${b.name} logo`} loading="lazy" />
-      </div>
-      <h2>{b.name}</h2>
-      <p>{b.body}</p>
-      <details>
-        <summary>Read more<span className="sr"> about {b.name}</span></summary>
-        {b.more.map((t) => <p key={t}>{t}</p>)}
-      </details>
-    </article>
-  );
-}
-
-function Partners() {
-  return (
-    <>
-      <section className="p-hero">
-        <img className="p-hero__img" src="/img/aisle.webp" alt="" fetchPriority="high" data-drift />
-        <div className="p-hero__copy">
-          <h1>Brand Partners</h1>
-          <p>Ten brands trust us with Australia. Choose one to read its story.</p>
-          <ul>{BRANDS.map((b) => <li key={b.id}><a href={`#${b.id}`}>{b.name}</a></li>)}</ul>
-        </div>
-      </section>
-      <div className="brands">
-        {BRANDS.map((b) => <Brand key={b.id} b={b} />)}
-        <section className="stockists" aria-label="For shops, cafes and restaurants" data-reveal>
-          <h2>Want these on your shelves or your menu?</h2>
-          <p>We supply shops, grocers, cafes and restaurants, with local stock and local support.</p>
-          <div>
-            <a className="btn btn--orange" href="/contact-us/?about=stock">Stock our brands</a>
-            <a className="link" href="/contact-us/?about=launch">Add your brand to the list</a>
-          </div>
-        </section>
-      </div>
+      <Next title="Have a product to move?" href="/contact-us/" label="Let's connect" />
     </>
   );
 }
 
 /* ---------- contact ---------- */
-const TOPICS = { launch: "Launching a brand in Australia", stock: "Stocking your partner brands", other: "Something else" };
+const TOPICS = { import: "Bringing products into Vietnam", export: "Buying products made in Vietnam", sourcing: "Finding a product or supplier", other: "Something else" };
 const CONTACT_FIELDS = [["name", "Name"], ["company", "Company"], ["email", "Email"], ["phone", "Phone"], ["prefer", "Prefers"]];
 
 function Contact() {
@@ -160,15 +109,15 @@ function Contact() {
     <>
       <section className="c-main">
         <div className="c-main__copy">
-          <h1>Contact us</h1>
-          <p>We love hearing from our customers. Call, write or fill in the form, and the right person on our team will get back to you.</p>
-          <a className="c-big" href={PHONE_HREF}>{PHONE}</a>
+          <h1>Let's connect.</h1>
+          <p>{CONNECT}</p>
           <a className="c-big" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <address>{ADDRESS[0]}<br />{ADDRESS[1]}<a className="link" href={MAP_HREF} target="_blank" rel="noreferrer">Open in Google Maps</a></address>
+          <p className="c-phone">Phone / Zalo / WhatsApp</p>
+          <Phone className="c-big" />
         </div>
         <MailForm fields={CONTACT_FIELDS} subject={(f) => `${f.get("topic")}: ${f.get("company") || f.get("name")}`}>
           <label>What is it about?
-            <select name="topic" defaultValue={TOPICS[about] || TOPICS.launch}>{Object.values(TOPICS).map((t) => <option key={t}>{t}</option>)}</select>
+            <select name="topic" defaultValue={TOPICS[about] || TOPICS.import}>{Object.values(TOPICS).map((t) => <option key={t}>{t}</option>)}</select>
           </label>
           <div className="form__row">
             <label>Your name<input name="name" required autoComplete="name" /></label>
@@ -182,6 +131,8 @@ function Contact() {
             <legend>How should we reply?</legend>
             <label><input type="radio" name="prefer" value="Email" defaultChecked />Email</label>
             <label><input type="radio" name="prefer" value="Phone" />Phone</label>
+            <label><input type="radio" name="prefer" value="Zalo" />Zalo</label>
+            <label><input type="radio" name="prefer" value="WhatsApp" />WhatsApp</label>
           </fieldset>
           <label>Message<textarea name="message" rows="5" required /></label>
           <p className="form__note">This opens your email app with the message filled in. See our <a href="/privacy-policy/">privacy policy</a>.</p>
@@ -212,7 +163,7 @@ function Legal({ doc, contact }) {
             <h2>{t}</h2>
             {body
               ? body.map((b, i) => (Array.isArray(b) ? <ul key={i}>{b.map((x) => <li key={x}>{x}</li>)}</ul> : <p key={i}>{b}</p>))
-              : <p>{contact}<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a href={PHONE_HREF}>{PHONE}</a><br />{ADDRESS.join(", ")}</p>}
+              : <p>{contact}<br />{COMPANY}<br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><Phone /></p>}
           </section>
         ))}
       </div>
@@ -234,9 +185,9 @@ function NotFound() {
 }
 
 const VIEWS = {
-  about: About, model: Model, partners: Partners, contact: Contact, missing: NotFound,
-  privacy: () => <Legal doc={PRIVACY} contact="For privacy questions, contact Kaema Australia:" />,
-  terms: () => <Legal doc={TERMS} contact="For questions about these terms, contact Kaema Australia:" />,
+  about: About, what: What, contact: Contact, missing: NotFound,
+  privacy: () => <Legal doc={PRIVACY} contact="For privacy questions, contact:" />,
+  terms: () => <Legal doc={TERMS} contact="For questions about these terms, contact:" />,
 };
 
 function initPage() {
@@ -282,12 +233,10 @@ function initPage() {
   const refresh = () => ScrollTrigger.refresh();
   addEventListener("load", refresh);
   document.fonts?.ready.then(() => { refresh(); goTo(location.hash, { immediate: true }); });
-  document.addEventListener("toggle", refresh, true); // "Read more" changes the page height
   return () => {
     removeEventListener("scroll", onScroll);
     removeEventListener("load", refresh);
     document.removeEventListener("click", onLink);
-    document.removeEventListener("toggle", refresh, true);
     ctx.revert();
     stop();
   };

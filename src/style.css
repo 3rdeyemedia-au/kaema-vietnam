@@ -74,9 +74,9 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 
 /* the logo sits exactly where it is painted on the container in the film's first frame */
 .logo-cam { pointer-events: none; }
-.hang { position: absolute; left: 592.1px; top: 449.5px; width: 422.4px; height: 139.6px; transform-origin: 35% -900px; }
+.hang { position: absolute; left: 539.6px; top: 468.9px; width: 527.3px; height: 105.7px; transform-origin: 59.23% -900px; }
 .hang img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; will-change: transform; }
-.cable { position: absolute; left: calc(35% - 30px * 0.62); bottom: calc(100% - 41px); width: calc(60px * 0.62); height: calc(1200px * 0.62); overflow: visible; }
+.cable { position: absolute; left: calc(59.23% - 30px * 0.62); bottom: calc(100% - 13px); width: calc(60px * 0.62); height: calc(1200px * 0.62); overflow: visible; }
 
 .wipe { position: absolute; inset: 0; display: grid; grid-template: repeat(var(--rows), 1fr) / repeat(var(--cols), 1fr); }
 .wipe i { background: var(--bg); margin: 0 -0.5px -0.5px 0; transform-origin: 50% 0; box-shadow: 0 0 0 0.5px var(--bg); }
@@ -86,7 +86,8 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .loader__bar i { display: block; height: 100%; background: var(--accent-2); transform: scaleX(0); transform-origin: 0 0; }
 
 .hero-copy { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem 5vw; padding: 9rem var(--pad) 4.5vh; opacity: 0; visibility: hidden; background: linear-gradient(to top, rgba(9, 14, 30, 0.96) 25%, rgba(9, 14, 30, 0.72) 55%, rgba(9, 14, 30, 0)); }
-.hero-copy h1 { font-size: clamp(2.3rem, 4.5vw, 4.4rem); max-width: 13em; }
+.hero-copy h1 { font-size: clamp(2.3rem, 4.5vw, 4.4rem); max-width: 16em; }
+.hero-copy h1 span { display: inline-block; }
 .hero-copy__side { flex: 0 1 25rem; }
 .hero-copy__side p { margin-bottom: 1.2rem; }
 .cue { position: absolute; right: var(--pad); top: 50%; writing-mode: vertical-rl; transform: translateY(-50%); font-size: 0.85rem; font-weight: 500; text-shadow: var(--tshadow); opacity: 0; }
@@ -107,15 +108,13 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .card { padding: 1.3rem 1.4rem; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; font-size: 0.97rem; line-height: 1.45; }
 .card h3 { font-size: 1.55rem; }
 .card--light { width: 310px; height: 218px; background: #e4e9f7; color: var(--ink); }
-.card--line { width: 232px; height: 168px; border: 2px solid #3a4569; }
-.card--orange { width: 350px; height: 244px; background: var(--accent-2); color: var(--ink); }
-.card--orange h3 { font-size: 2.3rem; }
-.panel--counts { display: flex; align-items: center; gap: 5vw; }
-.panel--counts h2 { width: 9em; font-size: clamp(1.5rem, 2.2vw, 2.2rem); }
-.panel--counts dl { display: flex; gap: 4.5vw; }
-.panel--counts dl div { display: flex; flex-direction: column-reverse; }
-.panel--counts dd { font: 700 clamp(3.6rem, 6.8vw, 7rem)/0.95 var(--font-head); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.panel--counts dt { color: var(--muted); max-width: 11em; line-height: 1.35; margin-top: 0.4rem; }
+.card--line { width: 290px; height: 190px; border: 2px solid #3a4569; }
+.card--orange { width: 400px; height: 244px; background: var(--accent-2); color: var(--ink); }
+.card--orange h3 { font-size: 2.1rem; }
+.greek { font: 700 clamp(4rem, 11vw, 12rem)/1 "Commissioner", var(--font); letter-spacing: -0.04em; }
+.panel--name { display: flex; align-items: center; gap: 5vw; }
+.panel--name > div { width: 27rem; max-width: 100%; }
+.panel--name div p { margin-top: 1rem; color: var(--muted); }
 .panel--ask { display: flex; align-items: center; gap: 3rem; min-width: 60vw; }
 .panel--ask h2 { font-size: clamp(2.6rem, 5vw, 5rem); width: 6.5em; }
 .strip { flex: none; overflow: hidden; border-top: 2px solid var(--line); }
@@ -183,7 +182,7 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .market__copy h2 { max-width: 8em; }
 .market dl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 4vw; margin-top: clamp(2rem, 7vh, 5rem); }
 .market dl div { display: flex; flex-direction: column-reverse; }
-.market dd { font: 700 clamp(3.4rem, 8.6vw, 8.8rem)/0.95 var(--font-head); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.market dd { font: 700 clamp(3.2rem, 6.5vw, 7rem)/0.95 var(--font-head); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .market dt { font-weight: 500; margin-top: 0.4rem; }
 .footnote { margin-top: 2.2rem; font-size: 0.88rem; color: #c6cde0; }
 .plane { position: absolute; z-index: 4; top: 100%; left: 50%; width: min(78vh, 92vw); max-width: none; margin-left: max(-39vh, -46vw); pointer-events: none; will-change: transform; }
@@ -206,6 +205,7 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .audience__brands { background: #2c4cc4; clip-path: polygon(0 0, 100% 0, calc(100% - 4vw) 100%, 0 100%); }
 .audience__brands h2 { max-width: 11em; font-size: clamp(2.2rem, 4.8vw, 4.7rem); }
 .audience__brands p { margin: 1.6rem 0 2rem; max-width: 31em; font-size: 1.1rem; }
+.audience .audience__label { margin: 0 0 1rem; font-weight: 600; }
 .audience__shops { align-self: end; }
 .audience__shops h3 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
 .audience__shops p { margin: 0.9rem 0 0.8rem; color: var(--muted); }
@@ -215,7 +215,7 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .contact__copy p { margin-top: 1.4rem; color: var(--muted); max-width: 28em; }
 .contact__copy ul { margin-top: 2.4rem; }
 .contact__copy li { display: flex; gap: 1rem; padding: 0.5rem 0; }
-.contact__copy li span { flex: 0 0 4.5rem; color: var(--muted); }
+.contact__copy li > span:first-child { flex: 0 0 6.5rem; color: var(--muted); }
 .contact__copy li a { font-weight: 600; text-underline-offset: 0.3em; }
 .form { display: grid; gap: 1.1rem; }
 .form[hidden] { display: none; }
@@ -264,12 +264,12 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
   .panel--lead { width: 100vw; grid-template-columns: 1fr; gap: 1.2rem; }
   .panel--lead h2 { font-size: clamp(2.2rem, 9.5vw, 3.4rem); }
   .panel--cards { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
-  .panel--cards h2, .panel--counts h2 { width: auto; max-width: 92vw; }
+  .panel--cards h2 { width: auto; max-width: 92vw; }
   .card--light { width: 250px; height: 230px; }
-  .card--line { width: 190px; height: 180px; }
-  .card--orange { width: 260px; height: 250px; }
-  .panel--counts { width: 100vw; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
-  .panel--counts dl { flex-direction: column; gap: 0.9rem; }
+  .card--line { width: 225px; height: 215px; }
+  .card--orange { width: 290px; height: 250px; }
+  .panel--name { width: 100vw; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+  .panel--name .greek { font-size: 23vw; }
   .panel--ask { width: 100vw; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
   .services__head, .values, .audience, .contact { grid-template-columns: 1fr; }
   .load { width: 100%; }
@@ -293,7 +293,7 @@ h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); }
   .panel h2 { font-size: clamp(1.5rem, 5vh, 2.4rem); }
   .panel--lead h2 { font-size: clamp(1.7rem, 6.4vh, 3.2rem); }
   .panel--ask h2 { font-size: clamp(2rem, 8vh, 3.8rem); }
-  .panel--counts dd { font-size: clamp(2.6rem, 10vh, 5rem); }
+  .panel--name .greek { font-size: clamp(3rem, 17vh, 8rem); }
   .strip span { font-size: clamp(1.3rem, 5vh, 2.6rem); }
   .card { padding: 2vh 1.1rem; gap: 0.4rem; font-size: 0.88rem; line-height: 1.35; }
   .card h3 { font-size: 1.25rem; }
